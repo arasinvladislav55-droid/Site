@@ -2449,6 +2449,12 @@ body.is-loaded .loader { opacity: 0; visibility: hidden; pointer-events: none; }
 
 .planet-mount canvas { display: block; width: 100% !important; height: 100% !important; }
 
+/* планета — акцент фона: чуть приглушаем, чтобы не спорить с контентом */
+body.planet-3d .planet-mount { opacity: 0.82; }
+@media (max-width: 900px) {
+  body.planet-3d .planet-mount { opacity: 0.62; }
+}
+
 body.planet-3d .bg::after { display: none; }
 
 /* ---------- reduced motion ---------- */
