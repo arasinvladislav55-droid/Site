@@ -17,12 +17,26 @@
 <body>
 
 <div class="bg" aria-hidden="true">
+  <div class="planet-mount" aria-hidden="true"></div>
   <div class="bg-grid"></div>
   <div class="bg-orb bg-orb--1"></div>
   <div class="bg-orb bg-orb--2"></div>
   <div class="bg-orb bg-orb--3"></div>
   <div class="bg-beam"></div>
   <div class="bg-noise"></div>
+</div>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__orb loader__orb--1" aria-hidden="true"></div>
+  <div class="loader__orb loader__orb--2" aria-hidden="true"></div>
+  <div class="loader__orb loader__orb--3" aria-hidden="true"></div>
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/img/icon.png" alt="" width="64" height="64">
+    <div class="loader__title">Universal<span>Client</span></div>
+    <div class="loader__ring" role="presentation"></div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__meta">Loading world</div>
+  </div>
 </div>
 
 <header class="header" id="header">
@@ -223,6 +237,9 @@
   </div>
 </footer>
 
+<script src="assets/js/app.js?v=8"></script>
 <script src="assets/js/account.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/js/planet.js?v=8"></script>
 </body>
 </html>

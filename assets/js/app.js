@@ -832,6 +832,21 @@
 
   /* ============ boot ============ */
 
+  /* ---------- загрузочный экран: скрываем после окна + минимального времени ---------- */
+  const loader = $("#loader");
+  const startLoad = () => { document.body.classList.add("is-loaded"); };
+  if (loader) {
+    let loaderTimer = null;
+    const clearStart = () => {
+      if (loaderTimer) { clearTimeout(loaderTimer); loaderTimer = null; }
+      startLoad();
+    };
+    loaderTimer = setTimeout(clearStart, 1200);
+    if (document.readyState === "complete") window.setTimeout(clearStart, 350);
+    else window.addEventListener("load", clearStart, { once: true });
+    window.setTimeout(clearStart, 8000);
+  }
+
   applyLang(lang);
   applyTheme(currentTheme, false);
   verifyAccount();
