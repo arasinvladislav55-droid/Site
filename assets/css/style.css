@@ -2450,9 +2450,42 @@ body.is-loaded .loader { opacity: 0; visibility: hidden; pointer-events: none; }
 .planet-mount canvas { display: block; width: 100% !important; height: 100% !important; }
 
 /* планета — акцент фона: чуть приглушаем, чтобы не спорить с контентом */
-body.planet-3d .planet-mount { opacity: 0.82; }
+body.planet-3d .planet-mount { opacity: 0.85; }
+
+/* мягкая вуаль поверх планеты: слева и снизу фон темнее — текст остаётся читаемым */
+body.planet-3d .planet-mount::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(7, 12, 10, 0.94) 0%,
+      rgba(7, 12, 10, 0.74) 30%,
+      rgba(7, 12, 10, 0.20) 56%,
+      rgba(7, 12, 10, 0) 76%),
+    linear-gradient(0deg,
+      rgba(7, 12, 10, 0.94) 0%,
+      rgba(7, 12, 10, 0.55) 14%,
+      rgba(7, 12, 10, 0) 32%);
+}
+
+/* тикер поверх планеты: плотная подложка ради читаемости */
+body.planet-3d .ticker {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 4px),
+    rgba(7, 12, 10, 0.86);
+}
+
 @media (max-width: 900px) {
   body.planet-3d .planet-mount { opacity: 0.62; }
+  body.planet-3d .planet-mount::after {
+    background:
+      linear-gradient(180deg,
+        rgba(7, 12, 10, 0.25) 0%,
+        rgba(7, 12, 10, 0.55) 55%,
+        rgba(7, 12, 10, 0.95) 100%);
+  }
 }
 
 body.planet-3d .bg::after { display: none; }

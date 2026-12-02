@@ -311,7 +311,7 @@
     const aspect = w / h;
 
     /* доля высоты экрана, которую занимает планета */
-    const frac = w < 720 ? 0.82 : w < 1100 ? 0.70 : 0.62;
+    const frac = w < 720 ? 1.0 : w < 1100 ? 0.95 : 0.92;
 
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
@@ -328,11 +328,12 @@
       planet.position.set(0, -visibleH * 0.02, 0);
     } else {
       /* десктоп — справа, как на главном экране лаунчера */
-      planet.position.set(visibleW * 0.35, -visibleH * 0.055, 0);
+      planet.position.set(visibleW * 0.30, -visibleH * 0.05, 0);
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
+    if (!running) renderer.render(scene, camera); // reduced-motion: перерисовать после ресайза
   }
 
   layout();
